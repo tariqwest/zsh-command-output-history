@@ -1,0 +1,29 @@
+{
+  "name": "zsh-command-output-history",
+  "version": "0.1.0",
+  "description": "General zsh plugin, CLI, and MCP server for capturing terminal command outputs via OSC 133 PTY proxy using Bun or Node runtime",
+  "module": "src/index.ts",
+  "type": "module",
+  "bin": {
+    "zsh-cmd-history": "./bin/zsh-cmd-history.js"
+  },
+  "scripts": {
+    "start": "bun run bin/zsh-cmd-history.ts",
+    "start:node": "tsx bin/zsh-cmd-history.ts",
+    "test": "bun test",
+    "test:node": "tsx --test tests/**/*.test.ts",
+    "build": "bun build bin/zsh-cmd-history.ts --compile --outfile zsh-cmd-history"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "commander": "^12.0.0",
+    "strip-ansi": "^7.1.0",
+    "tsx": "^4.19.2",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
