@@ -5,11 +5,11 @@ import { getShellInitScript } from '../src/shell';
 describe('CLI & Shell Integration', () => {
   test('generates valid Zsh init script with OSC 133 sequences', () => {
     const script = getShellInitScript('zsh');
-    expect(script).toContain('__zsh_cmd_history_osc133_prompt_start');
+    expect(script).toContain('__zsh_terminal_context_osc133_prompt_start');
     expect(script).toContain('\\033]133;A;cl=line\\a');
     expect(script).toContain('\\033]133;C\\a');
     expect(script).toContain('\\033]133;D;');
-    expect(script).toContain('zsh-cmd-history proxy');
+    expect(script).toContain('zsh-terminal-context proxy');
   });
 
   test('CLI init command outputs shell code', () => {
@@ -28,6 +28,6 @@ describe('CLI & Shell Integration', () => {
       console.log = originalLog;
     }
 
-    expect(stdout).toContain('__zsh_cmd_history_osc133_prompt_start');
+    expect(stdout).toContain('__zsh_terminal_context_osc133_prompt_start');
   });
 });

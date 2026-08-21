@@ -1,4 +1,4 @@
-# zsh-command-output-history
+# zsh-terminal-context
 
 > General Zsh plugin, CLI tool, and Model Context Protocol (MCP) server for capturing terminal command outputs via OSC 133 PTY proxy with zero-dependency dual runtime support for **Bun** and **Node.js**.
 
@@ -8,9 +8,9 @@
 
 ## Overview
 
-`zsh-command-output-history` transparently captures command text, standard output, standard error, exit codes, execution duration, and directory context from interactive Zsh sessions using standard [OSC 133 semantic prompt escapes](https://iterm2.com/documentation-escape-codes.html).
+`zsh-terminal-context` transparently captures command text, standard output, standard error, exit codes, execution duration, and directory context from interactive Zsh sessions using standard [OSC 133 semantic prompt escapes](https://iterm2.com/documentation-escape-codes.html).
 
-All terminal output is indexed into a local SQLite database (`~/.local/share/zsh-cmd-history/history.db`), making command history and raw output instantly accessible via CLI commands or via an integrated **MCP Server** for AI coding assistants (e.g. Claude Desktop, Opencode, Cursor).
+All terminal output is indexed into a local SQLite database (`~/.local/share/zsh-terminal-context/history.db`), making command history and raw output instantly accessible via CLI commands or via an integrated **MCP Server** for AI coding assistants (e.g. Claude Desktop, Opencode, Cursor).
 
 ---
 
@@ -34,8 +34,8 @@ All terminal output is indexed into a local SQLite database (`~/.local/share/zsh
 
 ```bash
 # Clone the repository
-git clone https://github.com/tariqwest/zsh-command-output-history.git
-cd zsh-command-output-history
+git clone https://github.com/tariqwest/zsh-terminal-context.git
+cd zsh-terminal-context
 
 # Install dependencies
 bun install   # or npm install
@@ -46,10 +46,10 @@ bun install   # or npm install
 Add the initialization script to your `~/.zshrc`:
 
 ```zsh
-eval "$(bun run /path/to/zsh-command-output-history/bin/zsh-cmd-history.js init zsh)"
+eval "$(bun run /path/to/zsh-terminal-context/bin/zsh-terminal-context.js init zsh)"
 ```
 
-Or run `zsh-cmd-history init zsh` and append the printed script directly into your `~/.zshrc`.
+Or run `zsh-terminal-context init zsh` and append the printed script directly into your `~/.zshrc`.
 
 ---
 
@@ -59,43 +59,43 @@ Or run `zsh-cmd-history init zsh` and append the printed script directly into yo
 
 #### Check History Status
 ```bash
-zsh-cmd-history status
+zsh-terminal-context status
 ```
 
 #### Get Output of the Last Command
 ```bash
-zsh-cmd-history last-output
+zsh-terminal-context last-output
 ```
 Use `-i -1` for the most recent command, `-i -2` for the second to last command, or `-n 50` to restrict output length.
 
 #### Get Last Failed Command Output
 ```bash
-zsh-cmd-history last-output --failed
+zsh-terminal-context last-output --failed
 ```
 
 #### Search History & Outputs
 ```bash
-zsh-cmd-history search "git commit"
+zsh-terminal-context search "git commit"
 ```
 
 #### List Recent Commands
 ```bash
-zsh-cmd-history list -n 20 --failed
+zsh-terminal-context list -n 20 --failed
 ```
 
 ---
 
 ## MCP Server Setup
 
-Integrate with your AI assistant (e.g., Claude Desktop, Opencode, Cursor) by adding `zsh-cmd-history mcp` to your MCP client configuration:
+Integrate with your AI assistant (e.g., Claude Desktop, Opencode, Cursor) by adding `zsh-terminal-context mcp` to your MCP client configuration:
 
 ### `opencode.json` / Claude Desktop Config
 ```json
 {
   "mcpServers": {
-    "zsh-history": {
+    "zsh-terminal-context": {
       "command": "node",
-      "args": ["/path/to/zsh-command-output-history/bin/zsh-cmd-history.js", "mcp"]
+      "args": ["/path/to/zsh-terminal-context/bin/zsh-terminal-context.js", "mcp"]
     }
   }
 }
@@ -164,19 +164,19 @@ npm run test:node
 
 ```
 ├── bin/
-│   ├── zsh-cmd-history.js     # Universal executable binary launcher (Node / Bun)
-│   └── zsh-cmd-history.ts     # Main CLI entrypoint
+│   ├── zsh-terminal-context.js     # Universal executable binary launcher (Node / Bun)
+│   └── zsh-terminal-context.ts     # Main CLI entrypoint
 ├── src/
-│   ├── ansi.ts                # ANSI strip & text formatting utilities
-│   ├── capture.ts             # Command lifecycle capture tracker
-│   ├── cli.ts                 # Commander CLI definitions
-│   ├── db.ts                  # Universal SQLite database adapter (node:sqlite / bun:sqlite)
-│   ├── index.ts               # Module exports
-│   ├── mcp.ts                 # MCP Server (stdio transport)
-│   ├── osc133.ts              # OSC 133 parser state machine
-│   ├── proxy.ts               # Interactive PTY terminal proxy
-│   └── shell.ts               # Zsh OSC 133 hook generator
-└── tests/                     # Unit and integration test suites
+│   ├── ansi.ts                     # ANSI strip & text formatting utilities
+│   ├── capture.ts                  # Command lifecycle capture tracker
+│   ├── cli.ts                      # Commander CLI definitions
+│   ├── db.ts                       # Universal SQLite database adapter (node:sqlite / bun:sqlite)
+│   ├── index.ts                    # Module exports
+│   ├── mcp.ts                      # MCP Server (stdio transport)
+│   ├── osc133.ts                   # OSC 133 parser state machine
+│   ├── proxy.ts                    # Interactive PTY terminal proxy
+│   └── shell.ts                    # Zsh OSC 133 hook generator
+└── tests/                          # Unit and integration test suites
 ```
 
 ---

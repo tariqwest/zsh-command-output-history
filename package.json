@@ -1,18 +1,19 @@
 {
-  "name": "zsh-command-output-history",
+  "name": "zsh-terminal-context",
   "version": "0.1.0",
   "description": "General zsh plugin, CLI, and MCP server for capturing terminal command outputs via OSC 133 PTY proxy using Bun or Node runtime",
   "module": "src/index.ts",
   "type": "module",
   "bin": {
-    "zsh-cmd-history": "./bin/zsh-cmd-history.js"
+    "zsh-terminal-context": "./bin/zsh-terminal-context.js",
+    "zsh-cmd-history": "./bin/zsh-terminal-context.js"
   },
   "scripts": {
-    "start": "bun run bin/zsh-cmd-history.ts",
-    "start:node": "tsx bin/zsh-cmd-history.ts",
+    "start": "bun run bin/zsh-terminal-context.ts",
+    "start:node": "tsx bin/zsh-terminal-context.ts",
     "test": "bun test",
     "test:node": "tsx --test tests/**/*.test.ts",
-    "build": "bun build bin/zsh-cmd-history.ts --compile --outfile zsh-cmd-history"
+    "build": "bun build bin/zsh-terminal-context.ts --compile --outfile zsh-terminal-context"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",

@@ -6,13 +6,13 @@ import { existsSync } from 'node:fs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const targetTsFile = join(__dirname, 'zsh-cmd-history.ts');
+const targetTsFile = join(__dirname, 'zsh-terminal-context.ts');
 
 const isBunRuntime = typeof globalThis.Bun !== 'undefined';
 
 if (isBunRuntime) {
   // Already running under Bun -> import target TS entrypoint directly
-  await import('./zsh-cmd-history.ts');
+  await import('./zsh-terminal-context.ts');
 } else {
   // Running under Node.js -> Prefer Bun if available in PATH
   let hasBun = false;

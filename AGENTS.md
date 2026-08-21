@@ -1,6 +1,6 @@
 # AGENTS.md — Developer & AI Agent Context
 
-This repository implements `zsh-command-output-history`, a Zsh plugin, CLI tool, and Model Context Protocol (MCP) server for capturing terminal command execution history and outputs using OSC 133 prompt markers.
+This repository implements `zsh-terminal-context`, a Zsh plugin, CLI tool, and Model Context Protocol (MCP) server for capturing terminal command execution history and outputs using OSC 133 prompt markers.
 
 ---
 
@@ -11,7 +11,7 @@ This repository implements `zsh-command-output-history`, a Zsh plugin, CLI tool,
 - **Universal SQLite Database** (`src/db.ts`): Adapts dynamically to `bun:sqlite` when running under Bun, or native `node:sqlite` (`DatabaseSync`) when running under Node.js >= 22.5.
 - **PTY Proxy & Shell Integration** (`src/proxy.ts`, `src/shell.ts`): Wraps interactive Zsh sessions with terminal PTY streams and generates shell hooks for `preexec` and `precmd`.
 - **MCP Server** (`src/mcp.ts`): Exposes standard MCP tools (`get_last_command_output`, `search_command_output`, etc.) and resources (`history://recent`, `history://last-failed`) over stdio transport.
-- **CLI & Entrypoints** (`src/cli.ts`, `bin/zsh-cmd-history.js`): Provides binary CLI capabilities (`status`, `last-output`, `search`, `list`, `init`, `mcp`, `proxy`).
+- **CLI & Entrypoints** (`src/cli.ts`, `bin/zsh-terminal-context.js`): Provides binary CLI capabilities (`status`, `last-output`, `search`, `list`, `init`, `mcp`, `proxy`).
 
 ---
 

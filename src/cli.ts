@@ -6,7 +6,7 @@ export function createCli(): Command {
   const program = new Command();
 
   program
-    .name('zsh-cmd-history')
+    .name('zsh-terminal-context')
     .description('Terminal output capture via PTY proxy, CLI, and MCP server')
     .version('0.1.0');
 
@@ -167,7 +167,7 @@ export function createCli(): Command {
       const db = new HistoryDatabase(dbPath);
       const stats = db.getStats();
 
-      console.log(`zsh-command-output-history status:`);
+      console.log(`zsh-terminal-context status:`);
       console.log(`  Active Proxy Session: ${process.env.ZSH_CMD_HISTORY_ACTIVE ? 'YES (' + process.env.ZSH_CMD_HISTORY_SESSION + ')' : 'NO'}`);
       console.log(`  Database File:        ${dbPath}`);
       console.log(`  Total Commands:       ${stats.totalCommands}`);

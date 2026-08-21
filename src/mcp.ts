@@ -11,7 +11,7 @@ export async function startMcpServer(): Promise<void> {
 
   const server = new Server(
     {
-      name: 'zsh-command-output-history',
+      name: 'zsh-terminal-context',
       version: '0.1.0',
     },
     {

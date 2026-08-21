@@ -24,7 +24,7 @@ export interface CommandRecord {
 }
 
 export function getDefaultDbPath(): string {
-  const dir = process.env.ZSH_CMD_HISTORY_DIR || join(homedir(), '.local', 'share', 'zsh-cmd-history');
+  const dir = process.env.ZSH_TERMINAL_CONTEXT_DIR || process.env.ZSH_CMD_HISTORY_DIR || join(homedir(), '.local', 'share', 'zsh-terminal-context');
   if (!existsSync(dir)) {
     mkdirSync(dir, { recursive: true });
   }

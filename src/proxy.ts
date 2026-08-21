@@ -18,6 +18,7 @@ export function runPtyProxy(options: ProxyOptions = {}): Promise<number> {
 
     // Create or reuse session ID
     const sessionId =
+      process.env.ZSH_TERMINAL_CONTEXT_SESSION ||
       process.env.ZSH_CMD_HISTORY_SESSION ||
       'sess-' + Math.random().toString(36).substring(2, 9);
 
@@ -27,6 +28,8 @@ export function runPtyProxy(options: ProxyOptions = {}): Promise<number> {
 
     const env = {
       ...process.env,
+      ZSH_TERMINAL_CONTEXT_ACTIVE: '1',
+      ZSH_TERMINAL_CONTEXT_SESSION: sessionId,
       ZSH_CMD_HISTORY_ACTIVE: '1',
       ZSH_CMD_HISTORY_SESSION: sessionId,
     };
@@ -47,7 +50,7 @@ export function runPtyProxy(options: ProxyOptions = {}): Promise<number> {
               db.saveCommand(capture);
             } catch (err) {
               if (options.debugOsc133) {
-                console.error('[zsh-cmd-history] Error saving capture:', err);
+                console.error('[zsh-terminal-context] Error saving capture:', err);
               }
             }
           });
@@ -125,7 +128,7 @@ export function runPtyProxy(options: ProxyOptions = {}): Promise<number> {
             db.saveCommand(capture);
           } catch (err) {
             if (options.debugOsc133) {
-              console.error('[zsh-cmd-history] Error saving capture:', err);
+              console.error('[zsh-terminal-context] Error saving capture:', err);
             }
           }
         });

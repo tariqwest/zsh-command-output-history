@@ -1,5 +1,6 @@
 node_modules/
 *.bun-build
+zsh-terminal-context
 zsh-cmd-history
 .DS_Store
 *.db
